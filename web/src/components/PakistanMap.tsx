@@ -32,7 +32,42 @@ export default function PakistanMap() {
     <Section id="map" eyebrow="Live air map" title="Pakistan's air, at a glance"
       intro={`Each zone takes the colour of its nearest city's forecast for the next 24 hours (${model.toUpperCase()}). Hover a zone or a city for details; click to open the full forecast.`}>
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <div className="glass rounded-3xl p-4 md:p-6">
+        <div className="glass relative rounded-3xl p-4 md:p-6">
+          <AnimatePresence mode="wait">
+            <motion.div key={shown.c.city} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.15 }} className="relative z-10 mb-4 rounded-2xl border border-line bg-card p-4 shadow-[0_16px_40px_-16px_rgba(15,30,28,0.3)] md:absolute md:left-5 md:top-5 md:mb-0 md:w-64">
+              <div className="flex items-start justify-between">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">#{rows.indexOf(shown) + 1} of {rows.length}{act ? "" : " · worst today"}</div>
+                  <div className="font-display text-xl font-bold leading-tight">{shown.c.label}</div>
+                </div>
+                <div className="text-right">
+                  <div className="font-display text-3xl font-bold leading-none tabular-nums">{shown.aqi}</div>
+                  <div className="text-[10px] uppercase tracking-widest text-muted">AQI</div>
+                </div>
+              </div>
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+                style={{ background: `color-mix(in oklab, ${shown.lvl.color} 22%, white)` }}>
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: shown.lvl.color }} />{shown.lvl.label}
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2 text-center">
+                <div className="rounded-xl bg-bg py-2.5"><div className="font-bold tabular-nums">{shown.now.toFixed(0)}</div><div className="text-[10px] text-muted">Now µg/m³</div></div>
+                <div className="rounded-xl bg-bg py-2.5"><div className="font-bold tabular-nums">{shown.pm.toFixed(0)}</div><div className="text-[10px] text-muted">Next 24h µg/m³</div></div>
+              </div>
+              <div className="mt-4 space-y-1.5 text-xs text-muted">
+                <div className="flex items-center gap-2"><Cigarette className="h-3.5 w-3.5 text-teal" />≈ {cigarettesPerDay(shown.pm).toFixed(1)} cigarettes a day</div>
+                <div className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-teal" />{maskAdvised(shown.pm, false) ? "Mask recommended outdoors" : "No mask needed"}</div>
+              </div>
+              <div className="mt-4 grid grid-cols-24 gap-[2px]">
+                {shown.f.map((v, i) => <div key={i} className="h-3 rounded-[2px]" style={{ background: levelOf(v).color }} />)}
+              </div>
+              <div className="mt-1 flex justify-between text-[10px] text-muted"><span>now</span><span>+72h</span></div>
+              <button type="button" onClick={() => open(shown.c.city)}
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal transition hover:gap-2">
+                Open full forecast <ArrowRight className="h-4 w-4" />
+              </button>
+            </motion.div>
+          </AnimatePresence>
           <div className="relative" onMouseLeave={() => setHover(null)}>
             <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Map of Pakistan coloured by forecast air quality">
               <defs><clipPath id="pk-clip"><path d={map.d} /></clipPath></defs>
@@ -83,43 +118,7 @@ export default function PakistanMap() {
           <p className="mt-2 text-[11px] text-muted">Zones show the nearest forecast city, not measured borders. Boundaries: Natural Earth (de facto), for illustration only.</p>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <AnimatePresence mode="wait">
-            <motion.div key={shown.c.city} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.15 }} className="glass rounded-3xl p-5">
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">#{rows.indexOf(shown) + 1} of {rows.length}{act ? "" : " · worst today"}</div>
-                  <div className="font-display text-xl font-bold leading-tight">{shown.c.label}</div>
-                </div>
-                <div className="text-right">
-                  <div className="font-display text-4xl font-bold leading-none tabular-nums">{shown.aqi}</div>
-                  <div className="text-[10px] uppercase tracking-widest text-muted">AQI</div>
-                </div>
-              </div>
-              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
-                style={{ background: `color-mix(in oklab, ${shown.lvl.color} 22%, white)` }}>
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: shown.lvl.color }} />{shown.lvl.label}
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-2 text-center">
-                <div className="rounded-xl bg-bg py-2.5"><div className="font-bold tabular-nums">{shown.now.toFixed(0)}</div><div className="text-[10px] text-muted">Now µg/m³</div></div>
-                <div className="rounded-xl bg-bg py-2.5"><div className="font-bold tabular-nums">{shown.pm.toFixed(0)}</div><div className="text-[10px] text-muted">Next 24h µg/m³</div></div>
-              </div>
-              <div className="mt-4 space-y-1.5 text-xs text-muted">
-                <div className="flex items-center gap-2"><Cigarette className="h-3.5 w-3.5 text-teal" />≈ {cigarettesPerDay(shown.pm).toFixed(1)} cigarettes a day</div>
-                <div className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-teal" />{maskAdvised(shown.pm, false) ? "Mask recommended outdoors" : "No mask needed"}</div>
-              </div>
-              <div className="mt-4 grid grid-cols-24 gap-[2px]">
-                {shown.f.map((v, i) => <div key={i} className="h-3 rounded-[2px]" style={{ background: levelOf(v).color }} />)}
-              </div>
-              <div className="mt-1 flex justify-between text-[10px] text-muted"><span>now</span><span>+72h</span></div>
-              <button type="button" onClick={() => open(shown.c.city)}
-                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal transition hover:gap-2">
-                Open full forecast <ArrowRight className="h-4 w-4" />
-              </button>
-            </motion.div>
-          </AnimatePresence>
-        <div className="glass max-h-[420px] overflow-auto rounded-3xl p-3">
+        <div className="glass max-h-[680px] overflow-auto rounded-3xl p-3">
           <div className="px-3 pb-2 pt-3 text-xs font-semibold uppercase tracking-widest text-muted">Ranked · worst to best</div>
           <ul>
             {rows.map((r, i) => (
@@ -134,7 +133,6 @@ export default function PakistanMap() {
               </li>
             ))}
           </ul>
-        </div>
         </div>
       </div>
     </Section>

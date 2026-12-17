@@ -17,6 +17,7 @@ export default function PakistanMap() {
   const W = map.width, H = map.height;
   const pts = map.cities as Record<string, number[]>;
   const cells = map.cells as Record<string, string>;
+  const labels = (map as { labels?: Record<string, number[]> }).labels ?? {};
   const rows = data.cities.filter((c) => pts[c.city]).map((c) => {
     const f = c[model]; const pm = avg(f.slice(0, 8));
     return { c, f, pm, aqi: pmToAqi(pm), lvl: levelOf(pm), now: c.past[c.past.length - 1].pm, xy: pts[c.city] };
@@ -44,8 +45,20 @@ export default function PakistanMap() {
                 ))}
               </g>
               <path d={map.d} fill="none" stroke="#9FB3AF" strokeWidth="1.5" strokeLinejoin="round" pointerEvents="none" />
+              <g pointerEvents="none">
+                {rows.map((r) => {
+                  const [ax, ay] = r.xy, [lx, ly] = labels[r.c.city] ?? r.xy;
+                  const moved = Math.hypot(lx - ax, ly - ay) > 3, dim = hover !== null && hover !== r.c.city;
+                  return (
+                    <g key={r.c.city} style={{ opacity: dim ? 0.45 : 1, transition: "opacity .25s" }}>
+                      {moved && <line x1={ax} y1={ay} x2={lx} y2={ly} stroke={r.lvl.color} strokeWidth="1.5" />}
+                      <circle cx={ax} cy={ay} r="3.5" fill={r.lvl.color} stroke="#FFFFFF" strokeWidth="1.5" />
+                    </g>
+                  );
+                })}
+              </g>
               {rows.map((r) => {
-                const [x, y] = r.xy; const on = hover === r.c.city, dim = hover !== null && !on;
+                const [x, y] = labels[r.c.city] ?? r.xy; const on = hover === r.c.city, dim = hover !== null && !on;
                 return (
                   <g key={r.c.city} transform={`translate(${x} ${y})`} className="cursor-pointer"
                     style={{ opacity: dim ? 0.45 : 1, transition: "opacity .25s" }}

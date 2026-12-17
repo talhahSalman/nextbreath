@@ -16,5 +16,28 @@ const cities = Object.fromEntries(Object.entries(CITIES).map(([k, ll]) => { cons
 const names = Object.keys(cities);
 const vor = Delaunay.from(names.map((k) => cities[k])).voronoi([0, 0, W, H]);
 const cells = Object.fromEntries(names.map((k, i) => [k, vor.renderCell(i).replace(/-?\d+\.\d+/g, (m) => r1(+m).toString())]));
-writeFileSync("src/data/pakistan_map.json", JSON.stringify({ width: W, height: H, d, cities, cells }));
-console.log("Map OK | cities:", names.length, "| zones:", Object.keys(cells).length);
+
+// Badge placement: push overlapping badges apart, gently pull each back to its city
+const D = 31;                                   // min distance between badge centres
+const lab = names.map((k) => [...cities[k]]);
+for (let it = 0; it < 400; it++) {
+  for (let i = 0; i < lab.length; i++) for (let j = i + 1; j < lab.length; j++) {
+    let dx = lab[j][0] - lab[i][0], dy = lab[j][1] - lab[i][1];
+    let dist = Math.hypot(dx, dy);
+    if (dist < 0.01) { dx = 0.01 * (j - i); dy = 0.01; dist = Math.hypot(dx, dy); }
+    if (dist < D) {
+      const m = (D - dist) / 2, ux = dx / dist, uy = dy / dist;
+      lab[i][0] -= ux * m; lab[i][1] -= uy * m; lab[j][0] += ux * m; lab[j][1] += uy * m;
+    }
+  }
+  for (let i = 0; i < lab.length; i++) {
+    const [ax, ay] = cities[names[i]];
+    lab[i][0] += (ax - lab[i][0]) * 0.03; lab[i][1] += (ay - lab[i][1]) * 0.03;
+    lab[i][0] = Math.min(W - 18, Math.max(18, lab[i][0])); lab[i][1] = Math.min(H - 18, Math.max(18, lab[i][1]));
+  }
+}
+const labels = Object.fromEntries(names.map((k, i) => [k, [r1(lab[i][0]), r1(lab[i][1])]]));
+let minGap = Infinity;
+for (let i = 0; i < lab.length; i++) for (let j = i + 1; j < lab.length; j++) minGap = Math.min(minGap, Math.hypot(lab[j][0] - lab[i][0], lab[j][1] - lab[i][1]));
+writeFileSync("src/data/pakistan_map.json", JSON.stringify({ width: W, height: H, d, cities, cells, labels }));
+console.log("Map OK | cities:", names.length, "| closest badges:", r1(minGap), "(needs >= 28)");

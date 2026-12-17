@@ -14,8 +14,9 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg width="64" height="64" viewBox="0 0 64 64">
             <rect width="64" height="64" rx="16" fill="#3AA69A" />
-            <path d="M14 26h24a6 6 0 1 0-6-6M14 36h32a6 6 0 1 1-6 6M14 46h14" stroke="#fff" strokeWidth="4.5"
-              strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            <path d="M19.98 46.02A17 17 0 1 1 44.02 46.02" fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M32 34L39.5 22" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" />
+            <circle cx="32" cy="34" r="4.5" fill="#fff" />
           </svg>
           <div style={{ display: "flex", fontSize: 44, fontWeight: 700, color: "#0F1E1C" }}>
             Next<span style={{ color: "#3AA69A" }}>Breath</span>

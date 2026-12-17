@@ -101,7 +101,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto grid max-w-6xl gap-4 px-6 pb-16 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat i={0} icon={<Wind />} label="Right now" value={now.toFixed(0)} unit="µg/m³" sub={`PM2.5 measured ${fmtDayHour(c.lastObserved)}`} />
+        <Stat i={0} icon={<Wind />} label="Right now" value={now.toFixed(0)} unit="µg/m³" sub={`Latest CAMS reading · ${fmtDayHour(c.lastObserved)}`} />
         <Stat i={1} icon={<Clock />} label="Next 24 hours" value={next24.toFixed(0)} unit="µg/m³ avg" sub={lvl.label} color={lvl.color} />
         <Stat i={2} icon={<TrendingUp />} label="Worst hour ahead" value={f[peak].toFixed(0)} unit="µg/m³" sub={fmtDayHour(c.times[peak])} />
         <Stat i={3} icon={<Cigarette />} label="Cigarette meter" value={cigarettesPerDay(next24).toFixed(1)} unit="cigarettes" sub="A day in this air ≈ smoking this many" />

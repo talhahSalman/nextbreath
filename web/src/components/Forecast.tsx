@@ -25,10 +25,10 @@ export default function Forecast() {
 
   return (
     <Section id="forecast" eyebrow="72-hour forecast" title={<>The next three days in <span className="text-teal">{c.label}</span></>}
-      intro="The grey line shows the last two days of measured PM2.5. The coloured lines show what each model expects next. Background bands are the official AQI levels.">
+      intro="The grey line shows the last two days of observed PM2.5 (CAMS). The coloured lines show what each model expects next. Background bands are the official AQI levels.">
       <div className="glass rounded-3xl p-4 md:p-8">
         <div className="mb-5 flex flex-wrap gap-5 text-sm text-muted">
-          <span className="flex items-center gap-2"><i className="h-0.5 w-6 rounded bg-[#5B6B68]" />Measured</span>
+          <span className="flex items-center gap-2"><i className="h-0.5 w-6 rounded bg-[#5B6B68]" />Observed (CAMS)</span>
           <span className="flex items-center gap-2"><i className="h-1 w-6 rounded bg-sky" />RNN forecast</span>
           <span className="flex items-center gap-2"><i className="h-1 w-6 rounded bg-teal" />LSTM forecast</span>
           {c.actual && <span className="flex items-center gap-2"><i className="h-0.5 w-6 rounded bg-ink" />What really happened</span>}
@@ -43,7 +43,7 @@ export default function Forecast() {
             <Tooltip cursor={{ stroke: "#C9D6D3", strokeDasharray: "4 4" }} content={(p: any) => (
               <ChartTooltip active={p.active} payload={p.payload} label={p.label} title={(l) => fmtDayHour(String(l))} />)} />
             <ReferenceLine x={now.t} stroke="#0F1E1C" strokeDasharray="3 3" label={{ value: "Now", position: "top", fontSize: 12, fill: "#0F1E1C" }} />
-            <Line dataKey="observed" name="Measured" stroke="#5B6B68" strokeWidth={2} dot={false} activeDot={{ r: 5, strokeWidth: 2, stroke: "#fff" }} />
+            <Line dataKey="observed" name="Observed" stroke="#5B6B68" strokeWidth={2} dot={false} activeDot={{ r: 5, strokeWidth: 2, stroke: "#fff" }} />
             {c.actual && <Line dataKey="actual" name="Actual" stroke="#0F1E1C" strokeWidth={2} dot={false} />}
             <Line dataKey="rnn" name="RNN" stroke="#7CC4E8" dot={false} activeDot={{ r: 5, strokeWidth: 2, stroke: "#fff" }} {...style("rnn")} />
             <Line dataKey="lstm" name="LSTM" stroke="#3AA69A" dot={false} activeDot={{ r: 5, strokeWidth: 2, stroke: "#fff" }} {...style("lstm")} />

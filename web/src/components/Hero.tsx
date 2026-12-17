@@ -38,6 +38,12 @@ function Chip({ icon, children }: { icon: React.ReactNode; children: React.React
   );
 }
 
+const runs = (ts: string[]) => ts.reduce<{ start: number; len: number }[]>((acc, t, i) => {
+  if (i > 0 && t.slice(0, 10) === ts[i - 1].slice(0, 10)) acc[acc.length - 1].len++;
+  else acc.push({ start: i, len: 1 });
+  return acc;
+}, []);
+
 export default function Hero({ data, city, setCity, model, setModel }: Props) {
   const c = data?.cities.find((x) => x.city === city);
   const f = c ? c[model] : [];
@@ -105,8 +111,12 @@ export default function Hero({ data, city, setCity, model, setModel }: Props) {
                     className="h-7 rounded-[4px]" style={{ background: levelOf(pm).color }} />
                 ))}
               </div>
-              <div className="mt-2 grid grid-cols-3 text-[11px] text-muted">
-                {[0, 8, 16].map((i) => <span key={i}>{fmtDay(c.times[i])}</span>)}
+              <div className="mt-2 grid grid-cols-24 text-[11px] text-muted">
+                {runs(c.times).map((r) => (
+                  <span key={r.start} className="truncate" style={{ gridColumn: `span ${r.len}` }}>
+                    {r.len >= 3 ? fmtDay(c.times[r.start]) : ""}
+                  </span>
+                ))}
               </div>
             </div>
           )}

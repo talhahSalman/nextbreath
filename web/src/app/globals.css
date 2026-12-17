@@ -19,20 +19,39 @@ body {
   font-family: var(--font-manrope), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.glass {
-  background: color-mix(in oklab, var(--card) 80%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--line);
-}
-.mesh {
-  background:
-    radial-gradient(60% 50% at 15% 10%, color-mix(in oklab, var(--sky) 22%, transparent), transparent 70%),
-    radial-gradient(50% 45% at 85% 20%, color-mix(in oklab, var(--teal) 18%, transparent), transparent 70%),
-    var(--bg);
-}
 ::selection { background: color-mix(in oklab, var(--teal) 30%, transparent); }
 
-.text-gradient {
-  background: linear-gradient(100deg, var(--teal), var(--sky));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+@keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.1); } }
+@keyframes shimmer { to { background-position: 200% center; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@layer components {
+  .glass {
+    background: color-mix(in oklab, var(--card) 82%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(15, 30, 28, .04), 0 14px 36px -18px rgba(15, 30, 28, .16);
+  }
+  .mesh {
+    background:
+      radial-gradient(60% 50% at 15% 10%, color-mix(in oklab, var(--sky) 22%, transparent), transparent 70%),
+      radial-gradient(50% 45% at 85% 20%, color-mix(in oklab, var(--teal) 18%, transparent), transparent 70%),
+      var(--bg);
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--teal), var(--sky), var(--teal));
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+  .blob {
+    position: absolute; border-radius: 9999px; filter: blur(70px);
+    opacity: .35; pointer-events: none; animation: float 16s ease-in-out infinite;
+  }
+  .marquee { animation: marquee 45s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .marquee, .text-gradient { animation: none; }
 }

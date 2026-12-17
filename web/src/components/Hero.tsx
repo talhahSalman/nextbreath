@@ -58,7 +58,9 @@ export default function Hero({ data, city, setCity, model, setModel }: Props) {
 
   return (
     <section id="top" className="mesh relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-12 pt-32 md:grid-cols-[1.15fr_1fr]">
+      <div className="blob left-[-80px] top-28 h-80 w-80 bg-sky" />
+      <div className="blob right-[-100px] top-8 h-96 w-96 bg-teal" style={{ animationDelay: "-8s" }} />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-12 pt-32 md:grid-cols-[1.15fr_1fr]">
         <div>
           <div className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-muted">
             <span className={`h-2 w-2 rounded-full ${live ? "animate-pulse bg-teal" : "bg-amber-400"}`} />
@@ -123,7 +125,7 @@ export default function Hero({ data, city, setCity, model, setModel }: Props) {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-4 px-6 pb-20 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative mx-auto grid max-w-6xl gap-4 px-6 pb-20 sm:grid-cols-2 lg:grid-cols-4">
         <Stat i={0} icon={<Wind />} label="Right now" value={now != null ? now.toFixed(0) : "—"} unit="µg/m³"
           sub={c ? `PM2.5 measured ${fmtDayHour(c.lastObserved)}` : undefined} />
         <Stat i={1} icon={<Clock />} label="Next 24 hours" value={next24 != null ? next24.toFixed(0) : "—"}

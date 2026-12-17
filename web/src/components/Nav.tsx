@@ -10,7 +10,7 @@ export default function Nav() {
       <nav className="glass mx-auto flex max-w-6xl items-center justify-between rounded-full py-2.5 pl-3 pr-2.5 shadow-sm">
         <a href="#top" className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight" aria-label="NextBreath home">
           <Logo size={34} />
-          <span>Next<span className="text-teal">Breath</span></span>
+          <span>Next<span className="text-gradient">Breath</span></span>
         </a>
         <div className="hidden gap-6 text-sm font-medium text-muted md:flex">
           {LINKS.map(([l, h]) => <a key={h} href={h} className="transition hover:text-ink">{l}</a>)}

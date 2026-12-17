@@ -35,36 +35,32 @@ export default function PakistanMap() {
         <div className="glass relative rounded-3xl p-4 md:p-6">
           <AnimatePresence mode="wait">
             <motion.div key={shown.c.city} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.15 }} className="relative z-10 mb-4 rounded-2xl border border-line bg-card p-4 shadow-[0_16px_40px_-16px_rgba(15,30,28,0.3)] md:absolute md:left-5 md:top-5 md:mb-0 md:w-64">
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">#{rows.indexOf(shown) + 1} of {rows.length}{act ? "" : " · worst today"}</div>
-                  <div className="font-display text-xl font-bold leading-tight">{shown.c.label}</div>
+              transition={{ duration: 0.15 }} className="relative z-10 mb-4 rounded-2xl border border-line bg-card p-3.5 shadow-[0_16px_40px_-16px_rgba(15,30,28,0.3)] md:absolute md:left-4 md:top-4 md:mb-0 md:w-56">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-semibold uppercase tracking-widest text-muted">#{rows.indexOf(shown) + 1} of {rows.length}{act ? "" : " · worst"}</div>
+                  <div className="font-display text-base font-bold leading-tight">{shown.c.label}</div>
                 </div>
                 <div className="text-right">
-                  <div className="font-display text-3xl font-bold leading-none tabular-nums">{shown.aqi}</div>
-                  <div className="text-[10px] uppercase tracking-widest text-muted">AQI</div>
+                  <div className="font-display text-2xl font-bold leading-none tabular-nums">{shown.aqi}</div>
+                  <div className="text-[9px] uppercase tracking-widest text-muted">AQI</div>
                 </div>
               </div>
-              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+              <div className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold"
                 style={{ background: `color-mix(in oklab, ${shown.lvl.color} 22%, white)` }}>
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: shown.lvl.color }} />{shown.lvl.label}
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: shown.lvl.color }} />{shown.lvl.label}
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-2 text-center">
-                <div className="rounded-xl bg-bg py-2.5"><div className="font-bold tabular-nums">{shown.now.toFixed(0)}</div><div className="text-[10px] text-muted">Now µg/m³</div></div>
-                <div className="rounded-xl bg-bg py-2.5"><div className="font-bold tabular-nums">{shown.pm.toFixed(0)}</div><div className="text-[10px] text-muted">Next 24h µg/m³</div></div>
+              <div className="mt-2.5 flex justify-between text-xs text-muted">
+                <span>Now <b className="tabular-nums text-ink">{shown.now.toFixed(0)}</b></span>
+                <span>Next 24h <b className="tabular-nums text-ink">{shown.pm.toFixed(0)}</b> µg/m³</span>
               </div>
-              <div className="mt-4 space-y-1.5 text-xs text-muted">
-                <div className="flex items-center gap-2"><Cigarette className="h-3.5 w-3.5 text-teal" />≈ {cigarettesPerDay(shown.pm).toFixed(1)} cigarettes a day</div>
-                <div className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-teal" />{maskAdvised(shown.pm, false) ? "Mask recommended outdoors" : "No mask needed"}</div>
+              <div className="mt-1.5 text-[11px] text-muted">≈ {cigarettesPerDay(shown.pm).toFixed(1)} cigarettes/day · {maskAdvised(shown.pm, false) ? "Mask advised" : "No mask needed"}</div>
+              <div className="mt-2.5 grid grid-cols-24 gap-[2px]">
+                {shown.f.map((v, i) => <div key={i} className="h-2 rounded-[2px]" style={{ background: levelOf(v).color }} />)}
               </div>
-              <div className="mt-4 grid grid-cols-24 gap-[2px]">
-                {shown.f.map((v, i) => <div key={i} className="h-3 rounded-[2px]" style={{ background: levelOf(v).color }} />)}
-              </div>
-              <div className="mt-1 flex justify-between text-[10px] text-muted"><span>now</span><span>+72h</span></div>
               <button type="button" onClick={() => open(shown.c.city)}
-                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal transition hover:gap-2">
-                Open full forecast <ArrowRight className="h-4 w-4" />
+                className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-teal transition-all hover:gap-1.5">
+                Open full forecast <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </motion.div>
           </AnimatePresence>

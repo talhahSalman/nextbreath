@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   openGraph: { title: "NextBreath · Know your air before you breathe it",
     description: "Live 72-hour smog forecasts and health advice for Pakistan.",
     url: "https://nextbreath.vercel.app", siteName: "NextBreath", type: "website" },
+  twitter: { card: "summary_large_image", title: "NextBreath · Know your air before you breathe it",
+    description: "Live 72-hour smog forecasts and health advice for Pakistan." },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

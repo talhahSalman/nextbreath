@@ -40,3 +40,18 @@ button:disabled { cursor: not-allowed; }
   .map-pulse { transform-box: fill-box; transform-origin: center; animation: mapPulse 2.6s ease-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .marquee, .map-pulse { animation: none; } }
+
+/* polish */
+a, button, [role="button"], [role="option"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, opacity .2s ease, box-shadow .2s ease, transform .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active:not(:disabled), [role="button"]:active { transform: scale(.98); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 12px; }
+.recharts-wrapper { cursor: crosshair; }
+.recharts-surface:focus, .recharts-wrapper:focus { outline: none; }
+svg path[class*="cursor-pointer"], svg g[class*="cursor-pointer"] { cursor: pointer; }
+* { scrollbar-width: thin; scrollbar-color: #C9D6D3 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #C9D6D3; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }

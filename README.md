@@ -10,7 +10,9 @@ Live 72-hour PM2.5 smog forecasts and health advice for Pakistan, comparing a ba
   <a href="https://nextbreath.vercel.app"><b>Live demo</b></a> ·
   <a href="#reproduce-the-results">Reproduce</a> ·
   <a href="#results">Results</a> ·
-  <a href="https://nextbreath.vercel.app/resources">Report & slides</a>
+  <a href="https://nextbreath.vercel.app/docs/report.pdf">Report</a> ·
+  <a href="https://nextbreath.vercel.app/docs/presentation.pdf">Slides</a> ·
+  <a href="https://youtu.be/ytF4Mcq1vuw">Video</a>
 </p>
 
 ---
@@ -21,8 +23,8 @@ Every winter, smog in Pakistan's cities reaches levels many times above the WHO 
 
 The project is a **sequence forecasting** task: given the last 7 days of air-quality and weather readings, predict PM2.5 for the next 72 hours (every 3 hours). Two recurrent models are trained **from scratch** on the same data and compared fairly:
 
-- **Basic RNN**: 2 layers, 64 units (15.8k parameters)
-- **LSTM**: 2 layers, 64 units (58.4k parameters)
+- **Basic RNN**: 2 layers, 64 units (17.7k parameters)
+- **LSTM**: 2 layers, 64 units (66.1k parameters)
 
 ## Features
 
@@ -41,15 +43,15 @@ The dataset was **collected for this project** with a custom Python collector (`
 | | |
 |---|---|
 | Source | [Open-Meteo](https://open-meteo.com) APIs: CAMS global air quality + ERA5 weather reanalysis |
-| Cities | 11 (Islamabad and Rawalpindi share one CAMS grid cell and were merged) |
+| Cities | 41 across all provinces and Gilgit-Baltistan (Islamabad and Rawalpindi share one CAMS grid cell and were merged) |
 | Period | 1 Aug 2022 → 10 Dec 2026 (hourly) |
 | Variables | PM2.5, PM10, CO, NO₂, temperature, humidity, dew point, wind speed and direction, precipitation, pressure |
-| Data points | ~140,000 three-hourly steps |
+| Data points | 521,520 three-hourly steps |
 
 **How it was prepared** (`notebooks/02_preprocessing.ipynb`)
 1. Filled gaps of up to 3 hours (only 0.2% was missing).
 2. Kept CAMS's native **3-hour** time steps (detected automatically) instead of interpolated hourly values.
-3. Built 26 features: log-scaled pollutants, wind as u/v vectors, 3-hour weather averages, time-of-day and season cycles, and city indicators.
+3. Built 56 features: log-scaled pollutants, wind as u/v vectors, 3-hour weather averages, time-of-day and season cycles, and city indicators.
 4. **Chronological split** to avoid using future information:
    - Train: Aug 2022 → Jun 2025
    - Validation: Jul 2025 → Dec 2025
@@ -63,7 +65,7 @@ Each sample is **56 steps in (7 days) → 24 steps out (72 hours)**. Both models
 Both models share the same pipeline. Only the recurrent cell differs.
 
 ~~~
-Input (56 × 26) → RNN or LSTM (2 × 64, dropout 0.3) → Linear (64 → 24) → + latest PM2.5 (residual) → 72-hour forecast
+Input (56 × 56) → RNN or LSTM (2 × 64, dropout 0.3) → Linear (64 → 24) → + latest PM2.5 (residual) → 72-hour forecast
 ~~~
 
 | Setting | Value |
@@ -80,18 +82,18 @@ Held-out **test set (2026)**, 72-hour forecasts, all cities:
 
 | Model | MAE (µg/m³) | RMSE | R² | AQI category accuracy |
 |---|---|---|---|---|
-| Baseline: no change | 23.94 | 37.59 | 0.30 | 50.0% |
-| Baseline: repeat yesterday | 18.82 | 30.09 | 0.55 | 57.8% |
-| **RNN** | **15.43** | **24.92** | **0.69** | **62.3%** |
-| LSTM | 15.55 | 25.15 | 0.69 | 62.1% |
+| Baseline: no change | 20.24 | 33.77 | 0.30 | 53.2% |
+| Baseline: repeat yesterday | 16.20 | 27.73 | 0.53 | 60.3% |
+| RNN | 13.35 | 22.92 | 0.68 | 64.8% |
+| **LSTM** | **13.19** | **22.58** | **0.69** | **65.1%** |
 
 **Where each model did well or struggled**
-- Both beat the best baseline by about **18%** and stay ahead at every forecast hour.
-- The **RNN** wins overall with 4× fewer parameters. The most useful information is in the last few days.
-- The **LSTM** handles **long smog spells** better (Lahore, 12 Jan 2026: error 21 vs 72).
-- The **LSTM** struggles when smog **clears suddenly**, holding on to high values (26 Jan 2026: error 85 vs 29).
-- Both **under-predict extreme spikes** above 300 µg/m³, which are rare in the training data.
-- The LSTM **overfits sooner** (validation loss rises after epoch 5).
+- Both beat the best baseline: **LSTM 19% lower error, RNN 18% lower**.
+- The **LSTM** is best overall and wins in **27 of 41 cities**.
+- The **RNN** is more accurate for the **next 12 hours**; the **LSTM** wins from **15 to 72 hours**.
+- The LSTM handles **long smog spells** (Sargodha, 12 Jan 2026: error 24 vs 67); the RNN reacts faster when air **clears suddenly** (15 Jan: 32 vs 68).
+- Hardest city: **Panjgur** (desert dust). Easiest: **Chitral, Gilgit, Skardu**.
+- The LSTM **overfits sooner** (best epoch 3 vs 7 for the RNN).
 
 <p align="center"><img src="figures/error_by_horizon.png" width="85%" alt="Error by forecast hour" /></p>
 <p align="center"><img src="figures/example_predictions.png" width="85%" alt="Example predictions" /></p>

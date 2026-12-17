@@ -7,7 +7,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import { LINKS as URLS } from "@/lib/links";
 
-const LINKS = [["Forecast", "/forecast"], ["Health", "/health"], ["Cities", "/cities"],
+const LINKS = [["Home", "/"], ["Forecast", "/forecast"], ["Health", "/health"], ["Cities", "/cities"],
   ["Models", "/models"], ["Data", "/data"], ["Resources", "/resources"]] as const;
 
 export default function Nav() {

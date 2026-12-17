@@ -12,3 +12,6 @@ export const CITIES = [
   { name: "Sialkot", label: "Sialkot" }, { name: "Hyderabad", label: "Hyderabad" },
   { name: "Bahawalpur", label: "Bahawalpur" },
 ];
+
+export const fmtDay = (t: string) => d(t).toLocaleString("en-US", { weekday: "long", timeZone: "UTC" });
+export const hourOf = (t: string) => d(t).getUTCHours();

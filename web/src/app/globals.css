@@ -10,7 +10,7 @@
   --color-bg: var(--bg); --color-card: var(--card); --color-line: var(--line);
   --color-ink: var(--ink); --color-muted: var(--muted);
   --color-teal: var(--teal); --color-sky: var(--sky);
-  --font-sans: var(--font-manrope); --font-display: var(--font-instrument);
+  --font-sans: var(--font-manrope); --font-display: var(--font-bricolage);
 }
 
 html { scroll-behavior: smooth; }
@@ -31,3 +31,8 @@ body {
     var(--bg);
 }
 ::selection { background: color-mix(in oklab, var(--teal) 30%, transparent); }
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--teal), var(--sky));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}

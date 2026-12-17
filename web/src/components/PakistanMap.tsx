@@ -16,39 +16,46 @@ export default function PakistanMap() {
   if (!data) return null;
   const W = map.width, H = map.height;
   const pts = map.cities as Record<string, number[]>;
+  const cells = map.cells as Record<string, string>;
   const rows = data.cities.filter((c) => pts[c.city]).map((c) => {
     const f = c[model]; const pm = avg(f.slice(0, 8));
     return { c, f, pm, aqi: pmToAqi(pm), lvl: levelOf(pm), now: c.past[c.past.length - 1].pm, xy: pts[c.city] };
   }).sort((a, b) => b.aqi - a.aqi);
   const act = rows.find((r) => r.c.city === hover);
+  const tap = (city: string) => { if (hover !== city) { setHover(city); return; } setCity(city); router.push("/forecast"); };
   const open = (city: string) => { setCity(city); router.push("/forecast"); };
+  const zoneOpacity = (city: string) => (hover === null ? 0.34 : hover === city ? 0.62 : 0.1);
 
   return (
     <Section id="map" eyebrow="Live air map" title="Pakistan's air, at a glance"
-      intro={`Hover over any city to see its air quality, health advice and the next 72 hours (${model.toUpperCase()} forecast). Click to open the full forecast.`}>
+      intro={`Each zone takes the colour of its nearest city's forecast for the next 24 hours (${model.toUpperCase()}). Hover a zone for details; click to open the full forecast.`}>
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="glass rounded-3xl p-4 md:p-6">
-          <div className="relative">
-            <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Map of Pakistan showing city air quality">
-              <defs>
-                <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1.2" fill="#3AA69A" opacity="0.3" />
-                </pattern>
-              </defs>
-              <path d={map.d} fill="#F6F9F8" stroke="#C9D6D3" strokeWidth="1.5" strokeLinejoin="round" />
-              <path d={map.d} fill="url(#dots)" />
+          <div className="relative" onMouseLeave={() => setHover(null)}>
+            <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Map of Pakistan coloured by forecast air quality">
+              <defs><clipPath id="pk-clip"><path d={map.d} /></clipPath></defs>
+              <path d={map.d} fill="#F6F9F8" />
+              <g clipPath="url(#pk-clip)">
+                {rows.map((r) => (
+                  <path key={r.c.city} d={cells[r.c.city]} fill={r.lvl.color} fillOpacity={zoneOpacity(r.c.city)}
+                    stroke="#FFFFFF" strokeWidth="1.5" className="cursor-pointer" style={{ transition: "fill-opacity .25s" }}
+                    onMouseEnter={() => setHover(r.c.city)} onClick={() => tap(r.c.city)} />
+                ))}
+              </g>
+              <path d={map.d} fill="none" stroke="#9FB3AF" strokeWidth="1.5" strokeLinejoin="round" pointerEvents="none" />
               {rows.map((r) => {
-                const [x, y] = r.xy; const on = hover === r.c.city; const dim = hover !== null && !on;
-                const R = 7 + (Math.min(r.aqi, 300) / 300) * 8;
+                const [x, y] = r.xy; const on = hover === r.c.city, dim = hover !== null && !on;
                 return (
                   <g key={r.c.city} transform={`translate(${x} ${y})`} className="cursor-pointer"
-                    onMouseEnter={() => setHover(r.c.city)} onMouseLeave={() => setHover(null)} onClick={() => open(r.c.city)}
-                    style={{ opacity: dim ? 0.3 : 1, transition: "opacity .25s" }}>
-                    {on && <circle r={R * 2.3} fill="none" stroke={r.lvl.color} strokeWidth="2" className="map-pulse" />}
-                    <circle r={R * 2.4} fill="transparent" />
-                    <circle r={on ? R * 1.35 : R} fill={r.lvl.color} stroke="#fff" strokeWidth="3.5"
-                      style={{ transition: "r .25s cubic-bezier(.22,1,.36,1)" }} />
-                    {on && <text y={-(R * 1.4 + 12)} textAnchor="middle" fontSize="15" fontWeight="700" fill="#0F1E1C">{r.c.city}</text>}
+                    style={{ opacity: dim ? 0.45 : 1, transition: "opacity .25s" }}
+                    onMouseEnter={() => setHover(r.c.city)} onClick={() => tap(r.c.city)}>
+                    {on && <circle r="24" fill="none" stroke={r.lvl.color} strokeWidth="2" className="map-pulse" />}
+                    <circle r={on ? 17 : 13} fill="#FFFFFF" stroke={r.lvl.color} strokeWidth={on ? 4 : 3}
+                      style={{ transition: "r .2s cubic-bezier(.22,1,.36,1)" }} />
+                    <text y={on ? 4.5 : 3.8} textAnchor="middle" fontSize={on ? 12.5 : 10.5} fontWeight="700" fill="#0F1E1C"
+                      pointerEvents="none">{r.aqi}</text>
+                    {on && <text y="-28" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0F1E1C"
+                      stroke="#FFFFFF" strokeWidth="5" paintOrder="stroke" pointerEvents="none">{r.c.label}</text>}
                   </g>
                 );
               })}
@@ -56,13 +63,13 @@ export default function PakistanMap() {
 
             <AnimatePresence>
               {act && (() => {
-                const left = act.xy[0] / W > 0.55;
+                const left = act.xy[0] / W > 0.5;
                 return (
-                  <motion.div key={act.c.city} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.94 }} transition={{ duration: 0.18 }}
-                    className="pointer-events-none absolute z-20 w-64"
+                  <motion.div key={act.c.city} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.16 }}
+                    className="pointer-events-none absolute z-20 hidden w-64 sm:block"
                     style={{ left: `${(act.xy[0] / W) * 100}%`, top: `${(act.xy[1] / H) * 100}%`,
-                      transform: `translate(${left ? "calc(-100% - 20px)" : "20px"}, -50%)` }}>
+                      transform: `translate(${left ? "calc(-100% - 32px)" : "32px"}, -50%)` }}>
                     <div className="rounded-2xl border border-line bg-card p-4 shadow-[0_24px_48px_-16px_rgba(15,30,28,0.35)]">
                       <div className="flex items-start justify-between">
                         <div>
@@ -102,7 +109,7 @@ export default function PakistanMap() {
               <span key={l.key} className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full" style={{ background: l.color }} />{l.label}</span>
             ))}
           </div>
-          <p className="mt-2 text-[11px] text-muted">Boundaries: Natural Earth (de facto), for illustration only.</p>
+          <p className="mt-2 text-[11px] text-muted">Zones show the nearest forecast city, not measured borders. Boundaries: Natural Earth (de facto), for illustration only.</p>
         </div>
 
         <div className="glass rounded-3xl p-3">

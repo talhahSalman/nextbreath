@@ -1,8 +1,10 @@
 "use client";
-import { levelOf, pmToAqi } from "@/lib/aqi";
-import { avg, type ModelKey } from "@/lib/format";
-import type { ForecastResponse } from "@/lib/live";
+import { useRouter } from "next/navigation";
+import Loader from "./Loader";
 import Section from "./Section";
+import { levelOf, pmToAqi } from "@/lib/aqi";
+import { avg } from "@/lib/format";
+import { useApp } from "@/lib/store";
 
 function Spark({ f, max, color }: { f: number[]; max: number; color: string }) {
   const W = 160, H = 40;
@@ -14,23 +16,20 @@ function Spark({ f, max, color }: { f: number[]; max: number; color: string }) {
   );
 }
 
-export default function Cities({ data, model, setCity }: { data: ForecastResponse | null; model: ModelKey;
-  setCity: (c: string) => void }) {
-  if (!data) return null;
-  const rows = data.cities.map((c) => {
-    const f = c[model]; const pm = avg(f.slice(0, 8));
-    return { c, f, pm, aqi: pmToAqi(pm), lvl: levelOf(pm) };
-  }).sort((a, b) => b.pm - a.pm);
+export default function Cities() {
+  const { data, model, setCity } = useApp();
+  const router = useRouter();
+  if (!data) return <div className="grid min-h-[60vh] place-items-center"><Loader /></div>;
+  const rows = data.cities.map((c) => { const f = c[model]; const pm = avg(f.slice(0, 8)); return { c, f, pm, aqi: pmToAqi(pm), lvl: levelOf(pm) }; })
+    .sort((a, b) => b.pm - a.pm);
   const max = Math.max(...rows.flatMap((r) => r.f));
-
   return (
     <Section id="cities" eyebrow="Across Pakistan" title="Who's breathing the worst air?"
-      intro={`All 11 cities ranked by their ${model.toUpperCase()} forecast for the next 24 hours. Tap any city to open its full forecast.`}>
+      intro={`All 11 cities ranked by their ${model.toUpperCase()} forecast for the next 24 hours. Click a city to open its full forecast.`}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {rows.map((r, i) => (
-          <button key={r.c.city}
-            onClick={() => { setCity(r.c.city); document.getElementById("top")?.scrollIntoView({ behavior: "smooth" }); }}
-            className="glass group rounded-3xl p-5 text-left transition hover:-translate-y-1 hover:shadow-lg">
+          <button key={r.c.city} type="button" onClick={() => { setCity(r.c.city); router.push("/forecast"); }}
+            className="glass card-hover rounded-3xl p-5 text-left active:scale-[0.98]">
             <div className="flex items-start justify-between">
               <div>
                 <div className="text-xs font-semibold text-muted">#{i + 1}</div>
@@ -41,8 +40,7 @@ export default function Cities({ data, model, setCity }: { data: ForecastRespons
                 <div className="text-[10px] uppercase tracking-widest text-muted">AQI</div>
               </div>
             </div>
-            <div className="mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
-              style={{ background: `color-mix(in oklab, ${r.lvl.color} 22%, white)` }}>
+            <div className="mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: `color-mix(in oklab, ${r.lvl.color} 22%, white)` }}>
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: r.lvl.color }} />{r.lvl.label}
             </div>
             <div className="mt-3"><Spark f={r.f} max={max} color={r.lvl.color} /></div>

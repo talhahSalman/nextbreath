@@ -44,9 +44,9 @@ export default function PakistanMap() {
                   <g key={r.c.city} transform={`translate(${x} ${y})`} className="cursor-pointer"
                     onMouseEnter={() => setHover(r.c.city)} onMouseLeave={() => setHover(null)} onClick={() => open(r.c.city)}
                     style={{ opacity: dim ? 0.3 : 1, transition: "opacity .25s" }}>
-                    <circle r={R * 2.4} fill={r.lvl.color} opacity="0.22" className="map-pulse" />
+                    {on && <circle r={R * 2.3} fill="none" stroke={r.lvl.color} strokeWidth="2" className="map-pulse" />}
                     <circle r={R * 2.4} fill="transparent" />
-                    <circle r={on ? R * 1.4 : R} fill={r.lvl.color} stroke="#fff" strokeWidth="3"
+                    <circle r={on ? R * 1.35 : R} fill={r.lvl.color} stroke="#fff" strokeWidth="3.5"
                       style={{ transition: "r .25s cubic-bezier(.22,1,.36,1)" }} />
                     {on && <text y={-(R * 1.4 + 12)} textAnchor="middle" fontSize="15" fontWeight="700" fill="#0F1E1C">{r.c.city}</text>}
                   </g>
@@ -62,7 +62,7 @@ export default function PakistanMap() {
                     exit={{ opacity: 0, scale: 0.94 }} transition={{ duration: 0.18 }}
                     className="pointer-events-none absolute z-20 w-64"
                     style={{ left: `${(act.xy[0] / W) * 100}%`, top: `${(act.xy[1] / H) * 100}%`,
-                      transform: `translate(${left ? "calc(-100% - 28px)" : "28px"}, -50%)` }}>
+                      transform: `translate(${left ? "calc(-100% - 20px)" : "20px"}, -50%)` }}>
                     <div className="rounded-2xl border border-line bg-card p-4 shadow-[0_24px_48px_-16px_rgba(15,30,28,0.35)]">
                       <div className="flex items-start justify-between">
                         <div>

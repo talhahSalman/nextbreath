@@ -25,7 +25,7 @@ export default function Cities() {
   const max = Math.max(...rows.flatMap((r) => r.f));
   return (
     <Section id="cities" eyebrow="Across Pakistan" title="Who's breathing the worst air?"
-      intro={`All 11 cities ranked by their ${model.toUpperCase()} forecast for the next 24 hours. Click a city to open its full forecast.`}>
+      intro={`All 41 cities ranked by their ${model.toUpperCase()} forecast for the next 24 hours. Click a city to open its full forecast.`}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {rows.map((r, i) => (
           <button key={r.c.city} type="button" onClick={() => { setCity(r.c.city); router.push("/forecast"); }}

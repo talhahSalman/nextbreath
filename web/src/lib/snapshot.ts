@@ -1,7 +1,7 @@
 import site from "@/data/site_data.json";
 import type { CityForecast, ForecastResponse } from "./live";
 
-const LABELS: Record<string, string> = { Islamabad: "Islamabad / Rawalpindi" };
+const LABELS: Record<string, string> = { Islamabad: "Islamabad / Rawalpindi", Mingora: "Mingora (Swat)" };
 
 export function snapshotResponse(): ForecastResponse {
   const cities = site.dataset.cities.map((city): CityForecast => {

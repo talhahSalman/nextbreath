@@ -11,7 +11,7 @@ const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://nextbreath.vercel.app"),
   title: { default: "NextBreath · Know your air before you breathe it", template: "%s · NextBreath" },
-  description: "Live 72-hour smog forecasts and simple health advice for 11 cities across Pakistan, powered by an RNN and an LSTM trained from scratch.",
+  description: "Live 72-hour smog forecasts and simple health advice for 41 cities across Pakistan, powered by an RNN and an LSTM trained from scratch.",
   openGraph: { title: "NextBreath · Know your air before you breathe it",
     description: "Live 72-hour smog forecasts and health advice for Pakistan.",
     url: "https://nextbreath.vercel.app", siteName: "NextBreath", type: "website" },

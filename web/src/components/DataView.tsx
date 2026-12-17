@@ -2,7 +2,7 @@ import site from "@/data/site_data.json";
 import Section from "./Section";
 
 const COLLECT = [
-  ["Pick the cities", "11 cities across all four provinces. Islamabad and Rawalpindi share one data grid cell, so they're merged."],
+  ["Pick the cities", "41 cities across all four provinces and Gilgit-Baltistan. Islamabad and Rawalpindi share one data grid cell, so they're merged."],
   ["Write a collector", "A Python script calls the Open-Meteo APIs for air quality (CAMS) and weather (ERA5) in 6-month chunks, with retries."],
   ["Pull 4+ years", "Hourly data from August 2022 to December 2026: PM2.5, PM10, CO, NO₂ plus 7 weather variables."],
   ["Save and document", "Raw CSVs, a metadata file (sources, parameters, timestamps) and an overview chart, all on GitHub."],

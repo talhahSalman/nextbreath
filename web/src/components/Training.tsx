@@ -15,7 +15,7 @@ export default function Training() {
     "LSTM train": h.lstm.train_loss[i], "LSTM validation": h.lstm.val_loss[i] }));
   return (
     <Section id="training" eyebrow="Training" title="Learning curves"
-      intro="Dashed lines show training loss and solid lines show validation loss. The LSTM keeps improving on training data while its validation loss rises after epoch 5. That's overfitting. The RNN stays steadier.">
+      intro="Dashed lines show training loss and solid lines show validation loss. The LSTM keeps improving on training data while its validation loss rises after epoch 3. That's overfitting. The RNN stays steadier.">
       <div className="glass rounded-3xl p-6 md:p-8">
         <div className="mb-5 flex flex-wrap gap-5 text-sm text-muted">
           {SERIES.map(([k, c, dash]) => (

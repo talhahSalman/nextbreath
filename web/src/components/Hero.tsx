@@ -58,13 +58,13 @@ export default function Hero() {
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-1.5 text-xs font-medium text-muted">
             <span className={`h-2 w-2 rounded-full ${live ? "animate-pulse bg-teal" : "bg-amber-400"}`} />
-            {live ? `Live · updated ${fmtDayHour(c.lastObserved)}` : "Showing saved forecast"} · 11 cities
+            {live ? `Live · updated ${fmtDayHour(c.lastObserved)}` : "Showing saved forecast"} · 41 cities
           </div>
           <h1 className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
             Know your air before you <span className="text-teal">breathe it.</span>
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-            NextBreath forecasts smog <b className="text-ink">72 hours ahead</b> for 11 cities across Pakistan and turns it
+            NextBreath forecasts smog <b className="text-ink">72 hours ahead</b> for 41 cities across Pakistan and turns it
             into simple advice: when to wear a mask, when to stay in, and when it&apos;s safe to step out.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3"><CityPicker /><ModelToggle /></div>

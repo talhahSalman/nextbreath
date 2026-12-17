@@ -2,16 +2,16 @@ import { ChevronRight } from "lucide-react";
 import Section from "./Section";
 
 const STEPS = [
-  ["Input", "Last 7 days", "56 steps × 26 features: PM2.5, PM10, CO, NO₂, weather, time of day, season and city"],
+  ["Input", "Last 7 days", "56 steps × 56 features: PM2.5, PM10, CO, NO₂, weather, time of day, season and city"],
   ["Recurrent layers", "2 × 64 units", "Basic RNN or LSTM, dropout 0.3 between layers"],
   ["Linear head", "64 → 24", "One output for every 3-hour step"],
   ["Residual", "+ latest PM2.5", "The model predicts the change from the latest reading"],
   ["Output", "Next 72 hours", "Converted back to µg/m³"],
 ];
 const CELLS = [
-  { name: "Basic RNN", params: "15,768", color: "#7CC4E8", formula: "hₜ = tanh(W·xₜ + U·hₜ₋₁ + b)",
+  { name: "Basic RNN", params: "17,688", color: "#7CC4E8", formula: "hₜ = tanh(W·xₜ + U·hₜ₋₁ + b)",
     text: "One hidden state carries memory forward. Simple, fast and light, but older information fades quickly." },
-  { name: "LSTM", params: "58,392", color: "#3AA69A", formula: "input · forget · output gates + cell state",
+  { name: "LSTM", params: "66,072", color: "#3AA69A", formula: "input · forget · output gates + cell state",
     text: "Gates decide what to keep, forget and pass on, so it can hold information for longer. More powerful, but easier to overfit." },
 ];
 

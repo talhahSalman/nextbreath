@@ -22,7 +22,7 @@ export default function Footer() {
             <Logo size={32} /><span>Next<span className="text-teal">Breath</span></span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#9FB3AF]">
-            72-hour smog forecasts and simple health advice for 11 cities across Pakistan, powered by an RNN and an LSTM trained from scratch.
+            72-hour smog forecasts and simple health advice for 41 cities across Pakistan, powered by an RNN and an LSTM trained from scratch.
           </p>
           <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs text-[#9FB3AF]">
             <i className="h-1.5 w-1.5 rounded-full bg-teal" />Updated every 30 minutes

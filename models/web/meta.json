@@ -16,17 +16,47 @@
     "hour_cos",
     "doy_sin",
     "doy_cos",
+    "city_Abbottabad",
+    "city_Bahawalnagar",
     "city_Bahawalpur",
+    "city_Chitral",
+    "city_Dera Ghazi Khan",
+    "city_Dera Ismail Khan",
     "city_Faisalabad",
+    "city_Gilgit",
     "city_Gujranwala",
+    "city_Gwadar",
     "city_Hyderabad",
     "city_Islamabad",
+    "city_Jacobabad",
+    "city_Jhang",
+    "city_Jhelum",
     "city_Karachi",
+    "city_Khuzdar",
+    "city_Kohat",
     "city_Lahore",
+    "city_Larkana",
+    "city_Mardan",
+    "city_Mianwali",
+    "city_Mingora",
+    "city_Mirpur Khas",
+    "city_Mithi",
     "city_Multan",
+    "city_Nawabshah",
+    "city_Panjgur",
     "city_Peshawar",
     "city_Quetta",
-    "city_Sialkot"
+    "city_Rahim Yar Khan",
+    "city_Sahiwal",
+    "city_Sargodha",
+    "city_Sialkot",
+    "city_Sibi",
+    "city_Skardu",
+    "city_Sukkur",
+    "city_Thatta",
+    "city_Turbat",
+    "city_Vehari",
+    "city_Zhob"
   ],
   "scale_cols": [
     "log_pm25",
@@ -43,62 +73,92 @@
   ],
   "scaler": {
     "log_pm25": {
-      "mean": 3.6316719381258107,
-      "std": 0.7201348955584747
+      "mean": 3.376506199759492,
+      "std": 0.804285788158442
     },
     "log_pm10": {
-      "mean": 4.184804262004333,
-      "std": 0.683635630409996
+      "mean": 4.017109504642077,
+      "std": 0.8578632720559981
     },
     "log_carbon_monoxide": {
-      "mean": 6.291567457107102,
-      "std": 0.829801040620326
+      "mean": 5.881693856845475,
+      "std": 0.7942424609060836
     },
     "log_nitrogen_dioxide": {
-      "mean": 2.720370736328971,
-      "std": 1.0673894367432115
+      "mean": 2.030887533416123,
+      "std": 1.1411840915593723
     },
     "temperature_2m": {
-      "mean": 23.55556019231867,
-      "std": 8.797505432760316
+      "mean": 23.33811463644297,
+      "std": 9.4452516000976
     },
     "relative_humidity_2m": {
-      "mean": 58.02415396906922,
-      "std": 23.165345882511563
+      "mean": 54.18855358045106,
+      "std": 23.363933956470728
     },
     "dew_point_2m": {
-      "mean": 13.078323845802661,
-      "std": 8.663309310516516
+      "mean": 11.620497450737222,
+      "std": 9.62048559600265
     },
     "wind_u": {
-      "mean": 1.2003385349373792,
-      "std": 7.614770410011106
+      "mean": 0.6830304793171421,
+      "std": 6.953645486080915
     },
     "wind_v": {
-      "mean": -0.1983580254912043,
-      "std": 6.525704026634913
+      "mean": 0.008720774230319485,
+      "std": 7.11434934977072
     },
     "log_precip": {
-      "mean": 0.0691507850838226,
-      "std": 0.3103682744016352
+      "mean": 0.06837499928178623,
+      "std": 0.3064057722128004
     },
     "surface_pressure": {
-      "mean": 972.2408637933003,
-      "std": 45.59338221224562
+      "mean": 962.3526561519147,
+      "std": 57.44889549802077
     }
   },
   "cities": [
+    "Abbottabad",
+    "Bahawalnagar",
     "Bahawalpur",
+    "Chitral",
+    "Dera Ghazi Khan",
+    "Dera Ismail Khan",
     "Faisalabad",
+    "Gilgit",
     "Gujranwala",
+    "Gwadar",
     "Hyderabad",
     "Islamabad",
+    "Jacobabad",
+    "Jhang",
+    "Jhelum",
     "Karachi",
+    "Khuzdar",
+    "Kohat",
     "Lahore",
+    "Larkana",
+    "Mardan",
+    "Mianwali",
+    "Mingora",
+    "Mirpur Khas",
+    "Mithi",
     "Multan",
+    "Nawabshah",
+    "Panjgur",
     "Peshawar",
     "Quetta",
-    "Sialkot"
+    "Rahim Yar Khan",
+    "Sahiwal",
+    "Sargodha",
+    "Sialkot",
+    "Sibi",
+    "Skardu",
+    "Sukkur",
+    "Thatta",
+    "Turbat",
+    "Vehari",
+    "Zhob"
   ],
   "merged_cities": {
     "Rawalpindi": "Islamabad"

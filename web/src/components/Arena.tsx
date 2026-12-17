@@ -13,12 +13,12 @@ const COLORS: Record<string, string> = {
   "Baseline: no change": "#B0B8B6", "Baseline: repeat yesterday": "#F2C94C", RNN: "#7CC4E8", LSTM: "#3AA69A",
 };
 const INSIGHTS = [
-  ["Both beat the baselines", "RNN and LSTM have about 18% lower error than the best baseline, and stay ahead at every hour up to 72h."],
-  ["RNN wins, by a hair", "MAE 15.43 vs 15.55 µg/m³, with 4× fewer parameters (15.8k vs 58.4k). Recent days matter most here."],
-  ["LSTM wins long smog spells", "On 12 Jan 2026 in Lahore, smog stayed high for days. LSTM error: 21. RNN error: 72."],
-  ["LSTM struggles when air clears", "On 26 Jan the smog lifted suddenly, but the LSTM held on to high values (error 85 vs 29)."],
-  ["Both miss extreme spikes", "Peaks above 300 µg/m³ are rare in the training data, so both models under-predict them."],
-  ["LSTM overfits sooner", "Even with the same dropout and weight decay, its validation error turned upward after epoch 5."],
+  ["LSTM wins overall", "MAE 13.19 vs 13.35 µg/m³ on 2026 test data, and it is more accurate in 27 of 41 cities."],
+  ["RNN wins the next 12 hours", "For short forecasts (3 to 12 hours) the lighter RNN is more accurate. Recent readings are all it needs."],
+  ["LSTM wins beyond 15 hours", "Its gated memory keeps longer patterns, so it is more accurate from 15 to 72 hours ahead."],
+  ["LSTM wins long smog spells", "Sargodha, 12 Jan 2026: smog stayed high for days. LSTM error 24, RNN error 67."],
+  ["RNN reacts faster when air clears", "Sargodha, 15 Jan 2026: the smog lifted suddenly. RNN error 32, LSTM error 68."],
+  ["LSTM overfits sooner", "Its best validation score came at epoch 3 (RNN: epoch 7), even with the same dropout and weight decay."],
 ];
 
 export default function Arena() {
@@ -97,7 +97,7 @@ export default function Arena() {
               );
             })}
           </div>
-          <p className="mt-5 text-xs text-muted">RNN wins {rnnWins} cities, LSTM wins {site.results.by_city.length - rnnWins}. Errors are highest in smoggy Punjab and lowest in Karachi and Hyderabad.</p>
+          <p className="mt-5 text-xs text-muted">RNN wins {rnnWins} cities, LSTM wins {site.results.by_city.length - rnnWins}. Errors are highest in Panjgur (desert dust) and smoggy Punjab, and lowest in the northern mountains.</p>
         </div>
       </div>
 

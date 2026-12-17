@@ -38,7 +38,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Talha Salman. All rights reserved.</p>
+          <p>© 2026 Talha Salman. All rights reserved.</p>
           <p>General guidance only, not medical advice · Built with Next.js &amp; PyTorch</p>
         </div>
       </div>

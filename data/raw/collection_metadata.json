@@ -1,0 +1,72 @@
+{
+  "project": "NextBreath",
+  "cities": {
+    "Lahore": [
+      31.5204,
+      74.3587
+    ],
+    "Karachi": [
+      24.8607,
+      67.0011
+    ],
+    "Islamabad": [
+      33.6844,
+      73.0479
+    ],
+    "Rawalpindi": [
+      33.5651,
+      73.0169
+    ],
+    "Faisalabad": [
+      31.4504,
+      73.135
+    ],
+    "Multan": [
+      30.1575,
+      71.5249
+    ],
+    "Peshawar": [
+      34.0151,
+      71.5249
+    ],
+    "Quetta": [
+      30.1798,
+      66.975
+    ],
+    "Gujranwala": [
+      32.1877,
+      74.1945
+    ],
+    "Sialkot": [
+      32.4945,
+      74.5229
+    ],
+    "Hyderabad": [
+      25.396,
+      68.3578
+    ],
+    "Bahawalpur": [
+      29.3956,
+      71.6836
+    ]
+  },
+  "timezone": "Asia/Karachi",
+  "start": "2022-08-01",
+  "end": "2026-12-10",
+  "collected_at_utc": "2026-12-17T16:45:40.662911",
+  "sources": {
+    "air_quality": {
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+      "vars": "pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,us_aqi",
+      "domain": "cams_global"
+    },
+    "weather": {
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "vars": "temperature_2m,relative_humidity_2m,dew_point_2m,wind_speed_10m,wind_direction_10m,precipitation,surface_pressure"
+    }
+  },
+  "rows": {
+    "air_quality": 458784,
+    "weather": 458784
+  }
+}

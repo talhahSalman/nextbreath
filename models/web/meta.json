@@ -1,0 +1,118 @@
+{
+  "project": "NextBreath",
+  "features": [
+    "log_pm25",
+    "log_pm10",
+    "log_carbon_monoxide",
+    "log_nitrogen_dioxide",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "dew_point_2m",
+    "wind_u",
+    "wind_v",
+    "log_precip",
+    "surface_pressure",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "city_Bahawalpur",
+    "city_Faisalabad",
+    "city_Gujranwala",
+    "city_Hyderabad",
+    "city_Islamabad",
+    "city_Karachi",
+    "city_Lahore",
+    "city_Multan",
+    "city_Peshawar",
+    "city_Quetta",
+    "city_Sialkot"
+  ],
+  "scale_cols": [
+    "log_pm25",
+    "log_pm10",
+    "log_carbon_monoxide",
+    "log_nitrogen_dioxide",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "dew_point_2m",
+    "wind_u",
+    "wind_v",
+    "log_precip",
+    "surface_pressure"
+  ],
+  "scaler": {
+    "log_pm25": {
+      "mean": 3.6316719381258107,
+      "std": 0.7201348955584747
+    },
+    "log_pm10": {
+      "mean": 4.184804262004333,
+      "std": 0.683635630409996
+    },
+    "log_carbon_monoxide": {
+      "mean": 6.291567457107102,
+      "std": 0.829801040620326
+    },
+    "log_nitrogen_dioxide": {
+      "mean": 2.720370736328971,
+      "std": 1.0673894367432115
+    },
+    "temperature_2m": {
+      "mean": 23.55556019231867,
+      "std": 8.797505432760316
+    },
+    "relative_humidity_2m": {
+      "mean": 58.02415396906922,
+      "std": 23.165345882511563
+    },
+    "dew_point_2m": {
+      "mean": 13.078323845802661,
+      "std": 8.663309310516516
+    },
+    "wind_u": {
+      "mean": 1.2003385349373792,
+      "std": 7.614770410011106
+    },
+    "wind_v": {
+      "mean": -0.1983580254912043,
+      "std": 6.525704026634913
+    },
+    "log_precip": {
+      "mean": 0.0691507850838226,
+      "std": 0.3103682744016352
+    },
+    "surface_pressure": {
+      "mean": 972.2408637933003,
+      "std": 45.59338221224562
+    }
+  },
+  "cities": [
+    "Bahawalpur",
+    "Faisalabad",
+    "Gujranwala",
+    "Hyderabad",
+    "Islamabad",
+    "Karachi",
+    "Lahore",
+    "Multan",
+    "Peshawar",
+    "Quetta",
+    "Sialkot"
+  ],
+  "merged_cities": {
+    "Rawalpindi": "Islamabad"
+  },
+  "input_steps": 56,
+  "horizon_steps": 24,
+  "target_index": 0,
+  "step_hours": 3,
+  "native_phase_hour": 2,
+  "aqi_bins": [
+    9.0,
+    35.4,
+    55.4,
+    125.4,
+    225.4
+  ]
+}
